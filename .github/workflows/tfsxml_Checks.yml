@@ -32,8 +32,9 @@ jobs:
             os: ubuntu-26.04
             CFLAGS: -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer
             LDFLAGS: -fsanitize=address,undefined
-          - name: macOS
-            os: macos-26
+          # macOS jobs disabled: not enough macOS runners at GitHub (uncomment for enabling them again)
+          # - name: macOS
+          #   os: macos-26
       fail-fast: false
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
@@ -82,6 +83,9 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-26.04, macos-26, windows-latest]
+        exclude:
+          # macOS jobs disabled: not enough macOS runners at GitHub (remove this entry for enabling them again)
+          - os: macos-26
       fail-fast: false
     name: CMake (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
